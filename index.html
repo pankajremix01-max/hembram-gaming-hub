@@ -10,9 +10,9 @@
   <meta name="apple-mobile-web-app-title" content="Hembram Hub" />
   <meta name="application-name" content="Hembram Gaming Hub" />
   <title>Hembram Gaming Hub</title>
-  <!-- External Home Screen / APK App Logo (supports both logo.png and Windows logo.png.png) -->
-  <link id="appFavicon" rel="icon" type="image/png" href="./logo.png.png" />
-  <link id="appleTouchIcon" rel="apple-touch-icon" href="./logo.png.png" />
+  <!-- External Home Screen / APK App Logo -->
+  <link id="appFavicon" rel="icon" type="image/png" href="./logo.png" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="./logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
@@ -454,7 +454,7 @@
     </main>
 
     <!-- Bottom Navigation Bar -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 bg-navy-900/95 backdrop-blur-md border-t border-slate-800/90 px-2 py-2 grid grid-cols-4 gap-1">
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-[99999] bg-navy-900/95 backdrop-blur-md border-t border-slate-800/90 px-2 py-2 grid grid-cols-4 gap-1">
       <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-gold-400 bg-amber-500/10 border border-gold-500/30 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
@@ -519,7 +519,7 @@
         </div>
         <div id="alertsList" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
         <div class="p-3.5 border-t border-slate-800 bg-navy-950/70 text-[11px] text-slate-400">
-          Tip: Players see all alerts here automatically. Hosts can also link a OneSignal App ID or JSON feed in Host Settings.
+          Tip: Players see all alerts here automatically. Push notifications are active via OneSignal.
         </div>
       </div>
     </div>
@@ -565,8 +565,8 @@
             <input id="alertsFeedUrl" type="url" placeholder='[{"title":"Room Live","body":"ID 5294183","time":"Just now"}]' class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white placeholder-slate-500 focus:border-gold-500 outline-none" />
           </div>
           <div>
-            <label class="block font-semibold text-slate-300 mb-1">Optional OneSignal App ID (Web Push)</label>
-            <input id="onesignalAppId" type="text" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white placeholder-slate-500 focus:border-gold-500 outline-none" />
+            <label class="block font-semibold text-slate-300 mb-1">OneSignal App ID (Web Push)</label>
+            <input id="onesignalAppId" type="text" placeholder="a36e7197-6d2e-4f07-9ea7-57f4b15aff3e" class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white placeholder-slate-500 focus:border-gold-500 outline-none" />
           </div>
           <div>
             <label class="block font-semibold text-slate-300 mb-1">Slot Booking Google Form URL</label>
@@ -642,11 +642,10 @@
   </div>
 
   <script>
-    // Register dynamic PWA Manifest pointing external Home Screen / APK icon to ./logo.png.png (with fallback to ./logo.png)
+    // Register dynamic PWA Manifest pointing external Home Screen / APK icon to ./logo.png
     (function setupDynamicManifest() {
       try {
-        const logoDoubleExtUrl = new URL('./logo.png.png', window.location.href).href;
-        const logoSingleExtUrl = new URL('./logo.png', window.location.href).href;
+        const logoUrl = new URL('./logo.png', window.location.href).href;
         const manifestObj = {
           name: "Hembram Gaming Hub",
           short_name: "Hembram Hub",
@@ -656,9 +655,8 @@
           background_color: "#060911",
           theme_color: "#0B111E",
           icons: [
-            { src: logoDoubleExtUrl, sizes: "192x192", type: "image/png", purpose: "any maskable" },
-            { src: logoDoubleExtUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" },
-            { src: logoSingleExtUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+            { src: logoUrl, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+            { src: logoUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
           ]
         };
         const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
@@ -679,7 +677,7 @@
       leaderboard: `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Leaderboard`,
       players: `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=TopPlayers`,
       alertsFeed: "",
-      onesignalAppId: "",
+      onesignalAppId: "a36e7197-6d2e-4f07-9ea7-57f4b15aff3e",
       bookingForm: "https://forms.gle/a31hopv8U5uaULN76",
       youtubeUrl: "https://www.youtube.com/results?search_query=Hembram+Gaming+Hub+BGMI+Live",
       whatsapp: "919798253667"
@@ -1034,7 +1032,11 @@
       script.onload = () => {
         window.OneSignalDeferred = window.OneSignalDeferred || [];
         window.OneSignalDeferred.push(async function(OneSignal) {
-          await OneSignal.init({ appId });
+          await OneSignal.init({
+            appId,
+            serviceWorkerParam: { scope: '/hembram-gaming-hub/' },
+            serviceWorkerPath: 'hembram-gaming-hub/OneSignalSDKWorker.js'
+          });
         });
       };
       document.head.appendChild(script);
